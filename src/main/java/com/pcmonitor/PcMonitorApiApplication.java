@@ -10,4 +10,4 @@ public class PcMonitorApiApplication {
 		SpringApplication.run(PcMonitorApiApplication.class, args);
 	}
 
-}
+}   
