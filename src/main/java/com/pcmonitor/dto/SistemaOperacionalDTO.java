@@ -5,7 +5,7 @@ public record SistemaOperacionalDTO(
         String nome,
         String fabricante,
         String versao,
-        String arquitetura,
+        int arquitetura,
         String usuario,
         double tempoLigadoHoras
 ) {
