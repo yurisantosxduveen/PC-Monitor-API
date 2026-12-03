@@ -8,29 +8,39 @@ import oshi.software.os.OperatingSystem;
 @Service
 public class SistemaOperacionalService {
 
-    SystemInfo sistema =  new SystemInfo();
-
-    OperatingSystem sistemaOperacional = sistema.getOperatingSystem();
-
-    String indicador =
-            sistemaOperacional.getManufacturer();
-
-    String nome =
-            sistemaOperacional.getFamily();
-
-    String versao =
-            sistemaOperacional.getVersionInfo().getVersion();
-
-    int arquitetura =
-            sistemaOperacional.getBitness();
-
-
     public SistemaOperacionalDTO buscarInformacoesSistema() {
-        return new SistemaOperacionalDTO(
-                indicador,
-                nome,
+
+        SystemInfo sistema =  new SystemInfo();
+
+        OperatingSystem sistemaOperacional = sistema.getOperatingSystem();
+
+        String fabricante =
+                sistemaOperacional.getManufacturer();
+
+        String nome =
+                sistemaOperacional.getFamily();
+
+        String versao =
+                sistemaOperacional.getVersionInfo().getVersion();
+
+        String arquitetura =
+                String.valueOf(sistemaOperacional.getBitness());
+
+        String usuario =
+                System.getProperty("user.name");
+
+        long tempoLigado =
+                sistemaOperacional.getSystemUptime();
+
+        double tempoLigadoHoras =
+                Math.round((tempoLigado / 3600.0) * 100.0) / 100.0;
+
+        return new SistemaOperacionalDTO(nome,
+                fabricante,
                 versao,
-                arquitetura
+                arquitetura,
+                usuario,
+                tempoLigadoHoras
         );
 
     }
