@@ -17,6 +17,8 @@ app:
 
 logging:
   level:
+    root: INFO
+    com.pcmonitor: DEBUG
     org.springframework.security: INFO
 
 server:
