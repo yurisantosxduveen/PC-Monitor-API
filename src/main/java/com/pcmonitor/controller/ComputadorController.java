@@ -2,7 +2,9 @@
 package com.pcmonitor.controller;
 
 import com.pcmonitor.dto.ComputadorDTO;
+import com.pcmonitor.dto.CpuDTO;
 import com.pcmonitor.service.ComputadorService;
+import com.pcmonitor.service.MonitoramentoCpuService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -15,9 +17,11 @@ import java.util.List;
 public class ComputadorController {
 
     private final ComputadorService computadorService;
+    private  final MonitoramentoCpuService monitoramentoCpuService;
 
-    public ComputadorController(ComputadorService computadorService) {
+    public ComputadorController(ComputadorService computadorService, MonitoramentoCpuService monitoramentoCpuService) {
         this.computadorService = computadorService;
+        this.monitoramentoCpuService = monitoramentoCpuService;
     }
 
     @GetMapping
@@ -51,4 +55,31 @@ public class ComputadorController {
 
         return ResponseEntity.ok("Computador removido com sucesso!");
     }
+
+    @GetMapping("/{identificador}/cpu")
+    public ResponseEntity<CpuDTO> buscarCpu(
+            @PathVariable String identificador) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String usuario = authentication.getName();
+
+        if (!computadorService.possuiComputador(usuario, identificador)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        CpuDTO cpu = monitoramentoCpuService.buscarCpu(
+                usuario,
+                identificador
+        );
+
+        if (cpu == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(cpu);
+    }
+
+
 }

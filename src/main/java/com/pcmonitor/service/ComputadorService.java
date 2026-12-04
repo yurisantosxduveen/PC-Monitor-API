@@ -69,4 +69,18 @@ public class ComputadorService {
         }
     }
 
+    public boolean possuiComputador(String usuario, String identificador) {
+
+        List<ComputadorDTO> lista = computadores.get(usuario);
+
+        if (lista == null) {
+            return false;
+        }
+
+        return lista.stream()
+                .anyMatch(computador ->
+                        computador.identificador().equals(identificador)
+                );
+    }
+
 }
