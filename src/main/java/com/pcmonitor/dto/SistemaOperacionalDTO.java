@@ -2,6 +2,8 @@ package com.pcmonitor.dto;
 
 public record SistemaOperacionalDTO(
 
+        String identificador,
+        String nomeComputador,
         String nome,
         String fabricante,
         String versao,

@@ -16,6 +16,12 @@ public class SistemaOperacionalService {
 
         OperatingSystem sistemaOperacional = sistema.getOperatingSystem();
 
+        String identificador =
+                sistema.getHardware().getComputerSystem().getHardwareUUID();
+
+        String nomeComputador =
+                System.getenv("COMPUTERNAME");
+
         String nome =
                 sistemaOperacional.getFamily();
 
@@ -41,6 +47,8 @@ public class SistemaOperacionalService {
                 Math.round(tempoLigadoHoras * 100.0) / 100.0;
 
         return new SistemaOperacionalDTO(
+                identificador,
+                nomeComputador,
                 nome,
                 fabricante,
                 versao,
