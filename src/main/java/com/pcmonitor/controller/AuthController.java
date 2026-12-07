@@ -3,6 +3,7 @@ package com.pcmonitor.controller;
 import com.pcmonitor.security.JwtService;
 import com.pcmonitor.security.LoginAttemptService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/auth")
@@ -66,9 +68,13 @@ public class AuthController {
             );
 
         } catch (org.springframework.security.core.AuthenticationException exception) {
+
             loginAttemptService.registrarFalha(username);
 
-            throw exception;
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Usuário ou senha incorretos. "
+            );
         }
 
     }
