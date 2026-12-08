@@ -1,10 +1,12 @@
 
 package com.pcmonitor.controller;
 
+import com.pcmonitor.dto.ArmazenamentoDTO;
 import com.pcmonitor.dto.ComputadorDTO;
 import com.pcmonitor.dto.CpuDTO;
 import com.pcmonitor.dto.RamDTO;
 import com.pcmonitor.service.ComputadorService;
+import com.pcmonitor.service.MonitoramentoArmazenamentoService;
 import com.pcmonitor.service.MonitoramentoCpuService;
 import com.pcmonitor.service.MonitoramentoRamService;
 import org.springframework.http.ResponseEntity;
@@ -21,11 +23,13 @@ public class ComputadorController {
     private final ComputadorService computadorService;
     private  final MonitoramentoCpuService monitoramentoCpuService;
     private final MonitoramentoRamService monitoramentoRamService;
+    private final MonitoramentoArmazenamentoService monitoramentoArmazenamentoService;
 
-    public ComputadorController(ComputadorService computadorService, MonitoramentoCpuService monitoramentoCpuService, MonitoramentoRamService monitoramentoRamService) {
+    public ComputadorController(ComputadorService computadorService, MonitoramentoCpuService monitoramentoCpuService, MonitoramentoRamService monitoramentoRamService, MonitoramentoArmazenamentoService monitoramentoArmazenamentoService) {
         this.computadorService = computadorService;
         this.monitoramentoCpuService = monitoramentoCpuService;
         this.monitoramentoRamService = monitoramentoRamService;
+        this.monitoramentoArmazenamentoService = monitoramentoArmazenamentoService;
     }
 
     @GetMapping
@@ -109,5 +113,30 @@ public class ComputadorController {
         return ResponseEntity.ok(ram);
     }
 
+    @GetMapping("/{identificador}/armazenamento")
+    public ResponseEntity<List<ArmazenamentoDTO>> buscarArmazenamento(
+            @PathVariable String identificador) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String usuario = authentication.getName();
+
+        if (!computadorService.possuiComputador(usuario, identificador)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        List<ArmazenamentoDTO> armazenamento =
+                monitoramentoArmazenamentoService.buscarArmazenamento(
+                        usuario,
+                        identificador
+                );
+
+        if (armazenamento == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(armazenamento);
+    }
 
 }

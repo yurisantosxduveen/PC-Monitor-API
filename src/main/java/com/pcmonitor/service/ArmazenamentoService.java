@@ -17,6 +17,10 @@ public class ArmazenamentoService {
 
         SystemInfo sistema = new SystemInfo();
 
+        String identificador = sistema.getHardware()
+                .getComputerSystem()
+                .getHardwareUUID();
+
         FileSystem sistemaArquivos =
                 sistema.getOperatingSystem().getFileSystem();
 
@@ -50,6 +54,7 @@ public class ArmazenamentoService {
                     (utilizadoBytes * 100.0) / totalBytes;
 
             armazenamento.add(new ArmazenamentoDTO(
+                    identificador,
                     disco.getName(),
                     disco.getMount(),
                     Math.round(totalGB * 100.0) / 100.0,
