@@ -32,6 +32,7 @@ public class RamService {
         double porcentualUso = (utilizadaBytes * 100.0) / totalBytes;
 
         return new RamDTO(
+                hardware.getComputerSystem().getHardwareUUID(),
                 Math.round(totalGB * 100.0) / 100.0,
                 Math.round(disponivelGB * 100.0) / 100.0,
                 Math.round(utilizadaGB * 100.0) / 100.0,

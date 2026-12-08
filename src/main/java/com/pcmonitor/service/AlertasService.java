@@ -26,12 +26,12 @@ public class AlertasService {
             ));
         }
 
-        if (ram.porcentualUso() < 85) {
+        if (ram.percentualUso() < 85) {
 
             alertas.add(new AlertaDTO(
                     "RAM",
                     "Uso elevado da RAM! ",
-                    ram.porcentualUso()
+                    ram.percentualUso()
             ));
         }
     }

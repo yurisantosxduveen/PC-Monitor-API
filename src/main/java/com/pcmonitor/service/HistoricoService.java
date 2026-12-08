@@ -19,7 +19,7 @@ public class HistoricoService {
         HistoricoDTO registro = new HistoricoDTO(
                 LocalDateTime.now(),
                 cpu.porcentualUso(),
-                ram.porcentualUso()
+                ram.percentualUso()
         );
 
         historico.add(registro);
