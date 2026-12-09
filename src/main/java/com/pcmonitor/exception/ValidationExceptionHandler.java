@@ -3,6 +3,7 @@ package com.pcmonitor.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -77,6 +78,21 @@ public class ValidationExceptionHandler {
                         List.of("Ocorreu um erro inesperado. Tente novamente mais tarde."),
                         500
                 )
+        );
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ValidationErrorResponse> tratarjsonInvalido(
+            HttpMessageNotReadableException exception) {
+
+        return ResponseEntity.badRequest().body(
+                new ValidationErrorResponse(
+                        "JSON inválido",
+                        List.of("O corpo da requisição está inválido ou possui um formato incompativél."),
+                        400
+
+                )
+
         );
     }
 }
