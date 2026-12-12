@@ -1,14 +1,8 @@
 
 package com.pcmonitor.controller;
 
-import com.pcmonitor.dto.ArmazenamentoDTO;
-import com.pcmonitor.dto.ComputadorDTO;
-import com.pcmonitor.dto.CpuDTO;
-import com.pcmonitor.dto.RamDTO;
-import com.pcmonitor.service.ComputadorService;
-import com.pcmonitor.service.MonitoramentoArmazenamentoService;
-import com.pcmonitor.service.MonitoramentoCpuService;
-import com.pcmonitor.service.MonitoramentoRamService;
+import com.pcmonitor.dto.*;
+import com.pcmonitor.service.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,12 +18,14 @@ public class ComputadorController {
     private  final MonitoramentoCpuService monitoramentoCpuService;
     private final MonitoramentoRamService monitoramentoRamService;
     private final MonitoramentoArmazenamentoService monitoramentoArmazenamentoService;
+    private final MonitoramentoRedeService monitoramentoRedeService;
 
-    public ComputadorController(ComputadorService computadorService, MonitoramentoCpuService monitoramentoCpuService, MonitoramentoRamService monitoramentoRamService, MonitoramentoArmazenamentoService monitoramentoArmazenamentoService) {
+    public ComputadorController(ComputadorService computadorService, MonitoramentoCpuService monitoramentoCpuService, MonitoramentoRamService monitoramentoRamService, MonitoramentoArmazenamentoService monitoramentoArmazenamentoService, MonitoramentoRedeService monitoramentoRedeService) {
         this.computadorService = computadorService;
         this.monitoramentoCpuService = monitoramentoCpuService;
         this.monitoramentoRamService = monitoramentoRamService;
         this.monitoramentoArmazenamentoService = monitoramentoArmazenamentoService;
+        this.monitoramentoRedeService = monitoramentoRedeService;
     }
 
     @GetMapping
@@ -137,6 +133,30 @@ public class ComputadorController {
         }
 
         return ResponseEntity.ok(armazenamento);
+    }
+
+    @GetMapping("/{identificador}/rede")
+    public ResponseEntity<List<RedeDTO>> buscarRede(
+            @PathVariable String identificador) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String usuario = authentication.getName();
+
+        if (!computadorService.possuiComputador(usuario, identificador)) {
+            return ResponseEntity.notFound().build();
+        }
+
+        List<RedeDTO> rede =
+                monitoramentoRedeService.buscarRede(usuario, identificador);
+
+        if (rede == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(rede);
+
     }
 
 }
