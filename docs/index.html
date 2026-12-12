@@ -1,29 +1,810 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PC Monitor API - Documentação</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Documentação oficial da PC Monitor API,
+          desenvolvida com Java, Spring Boot e Spring Security.">
+
+    <title>PC Monitor API | Documentação</title>
 
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+
+    <style>
+
+        :root {
+            --background: #0b1120;
+            --surface: #111827;
+            --border: #263449;
+            --primary: #3b82f6;
+            --text: #e2e8f0;
+            --secondary: #94a3b8;
+            --green: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* CABEÇALHO */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 6%;
+            background: #0f172a;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .logo {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-family: monospace;
+        }
+
+        .github-button {
+            text-decoration: none;
+            color: white;
+            background: #1e293b;
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .github-button:hover {
+            background: var(--primary);
+        }
+
+        /* APRESENTAÇÃO */
+
+        .hero {
+            padding: 75px 6%;
+            background: linear-gradient(
+                    135deg,
+                    #0b1120,
+                    #172554,
+                    #0f172a
+            );
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .eyebrow {
+            color: #60a5fa;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            margin: 20px 0;
+            color: #f8fafc;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            max-width: 850px;
+            font-size: 17px;
+            line-height: 1.8;
+            color: var(--secondary);
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .badge {
+            padding: 9px 15px;
+            background: #172033;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .documentation-badge {
+            color: #4ade80;
+            border-color: #166534;
+            background: #052e16;
+        }
+
+        /* INFORMAÇÕES */
+
+        .container {
+            max-width: 1500px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .card-label {
+            color: var(--secondary);
+            font-size: 13px;
+        }
+
+        .card-value {
+            color: #60a5fa;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 14px 0;
+        }
+
+        .card-description {
+            color: var(--secondary);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ARQUITETURA */
+
+        .architecture {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .architecture-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .architecture-box {
+            min-width: 180px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #334155;
+            background: #0f172a;
+            border-radius: 10px;
+        }
+
+        .architecture-box strong {
+            display: block;
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .architecture-box small {
+            color: var(--secondary);
+        }
+
+        .arrow {
+            font-size: 25px;
+            color: #60a5fa;
+        }
+
+        .notice {
+            padding: 20px;
+            border: 1px solid #1d4ed8;
+            border-radius: 10px;
+            background: #172554;
+            color: #bfdbfe;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* PERSONALIZAÇÃO DO SWAGGER */
+
+        .swagger-ui .topbar {
+            display: none;
+        }
+
+        .swagger-ui .wrapper {
+            padding: 0;
+            max-width: none;
+        }
+
+        .swagger-ui .info {
+            margin: 30px 0;
+        }
+
+        .swagger-ui .info .title,
+        .swagger-ui .info p,
+        .swagger-ui .info li,
+        .swagger-ui .info h1,
+        .swagger-ui .info h2,
+        .swagger-ui .info h3,
+        .swagger-ui .info h4 {
+            color: var(--text);
+        }
+
+        .swagger-ui .info a {
+            color: #60a5fa;
+        }
+
+        .swagger-ui .scheme-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: none;
+            padding: 20px;
+        }
+
+        .swagger-ui .servers-title,
+        .swagger-ui .servers > label {
+            color: var(--text);
+        }
+
+        .swagger-ui .opblock-tag {
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .swagger-ui .opblock-tag small {
+            color: var(--secondary);
+        }
+
+        .swagger-ui .opblock {
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+
+        .swagger-ui .opblock.opblock-get {
+            background: rgba(34, 197, 94, 0.07);
+            border-color: #22c55e;
+        }
+
+        .swagger-ui .opblock.opblock-post {
+            background: rgba(59, 130, 246, 0.07);
+            border-color: #3b82f6;
+        }
+
+        .swagger-ui .opblock.opblock-put {
+            background: rgba(245, 158, 11, 0.07);
+            border-color: #f59e0b;
+        }
+
+        .swagger-ui .opblock.opblock-delete {
+            background: rgba(239, 68, 68, 0.07);
+            border-color: #ef4444;
+        }
+
+        .swagger-ui .opblock-summary-path,
+        .swagger-ui .opblock-summary-description,
+        .swagger-ui .opblock-summary-path__deprecated {
+            color: var(--text) !important;
+        }
+
+        .swagger-ui .opblock .opblock-section-header {
+            background: #1e293b;
+            box-shadow: none;
+        }
+
+        .swagger-ui .opblock-section-header h4,
+        .swagger-ui .opblock-description-wrapper p,
+        .swagger-ui .opblock-external-docs-wrapper p,
+        .swagger-ui .opblock-title_normal p,
+        .swagger-ui .parameter__name,
+        .swagger-ui .parameter__type,
+        .swagger-ui .response-col_status,
+        .swagger-ui .response-col_description,
+        .swagger-ui .response-col_links,
+        .swagger-ui .responses-inner h4,
+        .swagger-ui .responses-inner h5,
+        .swagger-ui table thead tr th,
+        .swagger-ui table thead tr td,
+        .swagger-ui .model,
+        .swagger-ui .model-title,
+        .swagger-ui .prop-name,
+        .swagger-ui .tab li {
+            color: var(--text) !important;
+        }
+
+        .swagger-ui .parameter__in,
+        .swagger-ui .parameter__deprecated {
+            color: var(--secondary);
+        }
+
+        .swagger-ui section.models {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .swagger-ui section.models h4 {
+            color: var(--text);
+        }
+
+        .swagger-ui section.models .model-container {
+            background: #1e293b;
+        }
+
+        .swagger-ui input,
+        .swagger-ui select,
+        .swagger-ui textarea {
+            background: #111827 !important;
+            color: var(--text) !important;
+            border: 1px solid #334155 !important;
+            border-radius: 6px;
+        }
+
+        .swagger-ui .filter-container input {
+            width: 100%;
+            padding: 14px;
+        }
+
+        .swagger-ui svg {
+            fill: #cbd5e1;
+        }
+
+        .swagger-ui .btn {
+            color: var(--text);
+            border-color: #475569;
+        }
+
+        .swagger-ui .btn.authorize {
+            color: #4ade80;
+            border-color: #22c55e;
+        }
+
+        .swagger-ui .btn.authorize svg {
+            fill: #4ade80;
+        }
+
+        .swagger-ui .dialog-ux .modal-ux {
+            background: #111827;
+            border: 1px solid #334155;
+        }
+
+        .swagger-ui .dialog-ux .modal-ux-header h3,
+        .swagger-ui .dialog-ux .modal-ux-content p,
+        .swagger-ui .dialog-ux .modal-ux-content h4,
+        .swagger-ui .dialog-ux .modal-ux-content label {
+            color: var(--text);
+        }
+
+        .swagger-ui .markdown p,
+        .swagger-ui .markdown li,
+        .swagger-ui .renderedMarkdown p,
+        .swagger-ui .renderedMarkdown li {
+            color: var(--text);
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 40px 20px;
+            background: #0f172a;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--secondary);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: var(--text);
+        }
+
+        footer a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 15px;
+            }
+
+            .brand {
+                font-size: 15px;
+            }
+
+            .github-button {
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .hero {
+                padding: 45px 20px;
+            }
+
+            .architecture-flow {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+
+    </style>
+
 </head>
+
 <body>
 
-<div id="swagger-ui"></div>
+<nav class="navbar">
+
+    <div class="brand">
+        <div class="logo">PC</div>
+        PC Monitor API
+    </div>
+
+    <a class="github-button"
+       href="https://github.com/yurisantosxduveen/PC-Monitor-API"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        GitHub ↗
+
+    </a>
+
+</nav>
+
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            DEVELOPER DOCUMENTATION
+        </div>
+
+        <h1>PC Monitor <span>API</span></h1>
+
+        <p>
+            Plataforma de monitoramento de computadores desenvolvida
+            com Java e Spring Boot, responsável por receber,
+            processar e disponibilizar informações de hardware
+            e sistema operacional através de uma API REST autenticada.
+        </p>
+
+        <div class="badges">
+
+            <span class="badge">Java 25</span>
+            <span class="badge">Spring Boot</span>
+            <span class="badge">Spring Security</span>
+            <span class="badge">JWT</span>
+            <span class="badge">OSHI</span>
+            <span class="badge">REST API</span>
+            <span class="badge">OpenAPI 3.1</span>
+
+            <span class="badge documentation-badge">
+                Documentação pública
+            </span>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+    <h2 class="section-title">
+        Visão geral do projeto
+    </h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="card-label">
+                Operações HTTP
+            </div>
+
+            <div class="card-value" id="total-endpoints">
+                --
+            </div>
+
+            <div class="card-description">
+                Operações registradas na documentação.
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Autenticação
+            </div>
+
+            <div class="card-value">
+                JWT
+            </div>
+
+            <div class="card-description">
+                Autenticação stateless com Spring Security.
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Arquitetura
+            </div>
+
+            <div class="card-value">
+                Agent + API
+            </div>
+
+            <div class="card-description">
+                Coleta local e centralização das informações.
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-label">
+                Sincronização
+            </div>
+
+            <div class="card-value">
+                10s
+            </div>
+
+            <div class="card-description">
+                Intervalo após cada ciclo de sincronização.
+            </div>
+
+        </div>
+
+    </div>
+
+    <section class="architecture">
+
+        <h2 class="section-title">
+            Arquitetura do sistema
+        </h2>
+
+        <div class="architecture-flow">
+
+            <div class="architecture-box">
+                <strong>Computador</strong>
+                <small>Hardware e sistema operacional</small>
+            </div>
+
+            <span class="arrow">→</span>
+
+            <div class="architecture-box">
+                <strong>PC Monitor Agent</strong>
+                <small>Coleta de informações via OSHI</small>
+            </div>
+
+            <span class="arrow">→</span>
+
+            <div class="architecture-box">
+                <strong>PC Monitor API</strong>
+                <small>Spring Boot + JWT</small>
+            </div>
+
+            <span class="arrow">→</span>
+
+            <div class="architecture-box">
+                <strong>Cliente autenticado</strong>
+                <small>Consulta de informações</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="notice">
+
+        <strong>Ambiente de documentação</strong>
+
+        <br>
+
+        Esta página apresenta os endpoints e contratos da
+        PC Monitor API. A execução de requisições está
+        desabilitada nesta documentação pública.
+
+        A hospedagem da documentação não significa que
+        o servidor da API esteja disponível publicamente.
+
+    </div>
+
+    <h2 class="section-title">
+        Referência da API
+    </h2>
+
+    <div id="swagger-ui"></div>
+
+</main>
+
+<footer>
+
+    <strong>PC Monitor API</strong>
+
+    <br>
+
+    Desenvolvido por Yuri Oliveira Santos
+
+    <br>
+
+    Java · Spring Boot · Spring Security · REST API
+
+    <br><br>
+
+    <a href="https://github.com/yurisantosxduveen/PC-Monitor-API"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        Repositório da API
+
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a href="https://github.com/yurisantosxduveen/PC-Monitor-Agent"
+       target="_blank"
+       rel="noopener noreferrer">
+
+        Repositório do Agent
+
+    </a>
+
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
 
 <script>
-    SwaggerUIBundle({
-        url: "openapi.json",
-        dom_id: "#swagger-ui",
-        supportedSubmitMethods: [],
-        deepLinking: true
-    });
+
+    async function iniciarDocumentacao() {
+
+        try {
+
+            const resposta = await fetch(
+                "./openapi.json",
+                { cache: "no-store" }
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Falha ao carregar OpenAPI");
+            }
+
+            const documentacao = await resposta.json();
+
+            const metodosHttp = [
+                "get",
+                "post",
+                "put",
+                "delete",
+                "patch",
+                "head",
+                "options",
+                "trace"
+            ];
+
+            let totalEndpoints = 0;
+
+            Object.values(documentacao.paths || {})
+                .forEach(rota => {
+
+                    Object.keys(rota).forEach(metodo => {
+
+                        if (metodosHttp.includes(metodo)) {
+                            totalEndpoints++;
+                        }
+
+                    });
+
+                });
+
+            document.getElementById("total-endpoints")
+                .textContent = totalEndpoints;
+
+            SwaggerUIBundle({
+
+                spec: documentacao,
+
+                dom_id: "#swagger-ui",
+
+                deepLinking: true,
+
+                filter: true,
+
+                docExpansion: "none",
+
+                defaultModelsExpandDepth: 1,
+
+                defaultModelExpandDepth: 1,
+
+                displayRequestDuration: true,
+
+                supportedSubmitMethods: [],
+
+                persistAuthorization: false,
+
+                validatorUrl: null,
+
+                tagsSorter: "alpha",
+
+                operationsSorter: "alpha"
+
+            });
+
+        } catch (erro) {
+
+            document.getElementById("swagger-ui")
+                .textContent =
+                "Não foi possível carregar a documentação da API.";
+
+            console.error(erro);
+
+        }
+
+    }
+
+    iniciarDocumentacao();
+
 </script>
 
 </body>
-</html>
 
+</html>

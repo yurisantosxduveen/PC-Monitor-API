@@ -3,6 +3,7 @@ package com.pcmonitor.controller.agent;
 import com.pcmonitor.dto.RamDTO;
 import com.pcmonitor.service.ComputadorService;
 import com.pcmonitor.service.MonitoramentoRamService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -12,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.server.ResponseStatusException;
 
+@Tag(name = "Comunicação Agent")
 @RestController
 @RequestMapping("/agent/ram")
 public class RamAgentController {

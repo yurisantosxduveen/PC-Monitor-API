@@ -3,6 +3,7 @@ package com.pcmonitor.controller.agent;
 import com.pcmonitor.dto.CpuDTO;
 import com.pcmonitor.service.ComputadorService;
 import com.pcmonitor.service.MonitoramentoCpuService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
+@Tag(name = "Comunicação Agent")
 @RestController
 @RequestMapping("/agent/cpu")
 public class CpuAgentController {

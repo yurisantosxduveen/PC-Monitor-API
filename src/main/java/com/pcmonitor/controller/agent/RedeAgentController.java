@@ -3,6 +3,7 @@ package com.pcmonitor.controller.agent;
 import com.pcmonitor.dto.RedeDTO;
 import com.pcmonitor.service.ComputadorService;
 import com.pcmonitor.service.MonitoramentoRedeService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -14,6 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+@Tag(name = "Comunicação Agent")
 @RestController
 @RequestMapping("/agent/rede")
 public class RedeAgentController {

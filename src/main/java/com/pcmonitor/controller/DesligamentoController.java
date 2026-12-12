@@ -1,10 +1,12 @@
 package com.pcmonitor.controller;
 
 import com.pcmonitor.service.DesligamentoService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+@Tag(name = "Administração")
 @RestController
 @RequestMapping("/pc/desligar")
 public class DesligamentoController {
