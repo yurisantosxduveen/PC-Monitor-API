@@ -5,6 +5,7 @@ import com.pcmonitor.dto.*;
 import com.pcmonitor.service.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -21,13 +22,23 @@ public class ComputadorController {
     private final MonitoramentoRamService monitoramentoRamService;
     private final MonitoramentoArmazenamentoService monitoramentoArmazenamentoService;
     private final MonitoramentoRedeService monitoramentoRedeService;
+    private final MonitoramentoTemperaturaService monitoramentoTemperaturaService;
 
-    public ComputadorController(ComputadorService computadorService, MonitoramentoCpuService monitoramentoCpuService, MonitoramentoRamService monitoramentoRamService, MonitoramentoArmazenamentoService monitoramentoArmazenamentoService, MonitoramentoRedeService monitoramentoRedeService) {
+    public ComputadorController(
+            ComputadorService computadorService,
+            MonitoramentoCpuService monitoramentoCpuService,
+            MonitoramentoRamService monitoramentoRamService,
+            MonitoramentoArmazenamentoService monitoramentoArmazenamentoService,
+            MonitoramentoRedeService monitoramentoRedeService,
+            MonitoramentoTemperaturaService monitoramentoTemperaturaService) {
+
         this.computadorService = computadorService;
         this.monitoramentoCpuService = monitoramentoCpuService;
         this.monitoramentoRamService = monitoramentoRamService;
         this.monitoramentoArmazenamentoService = monitoramentoArmazenamentoService;
         this.monitoramentoRedeService = monitoramentoRedeService;
+        this.monitoramentoTemperaturaService = monitoramentoTemperaturaService;
+
     }
 
     @GetMapping
@@ -158,6 +169,33 @@ public class ComputadorController {
         }
 
         return ResponseEntity.ok(rede);
+
+    }
+
+    @GetMapping("/{identificador}/temperatura")
+    public ResponseEntity<TemperaturaAgentDTO> buscarTemperatura(@PathVariable String identificador) {
+
+        Authentication authentication =
+                SecurityContextHolder.getContext().getAuthentication();
+
+        String usuario = authentication.getName();
+
+        boolean pertenceUsuario = computadorService.possuiComputador(
+                usuario,
+                identificador
+        );
+
+        if (!pertenceUsuario) {
+            return ResponseEntity.notFound().build();
+        }
+
+        TemperaturaAgentDTO temperatura = monitoramentoTemperaturaService.buscarTemperatura(usuario, identificador);
+
+        if (temperatura == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        return ResponseEntity.ok(temperatura);
 
     }
 
