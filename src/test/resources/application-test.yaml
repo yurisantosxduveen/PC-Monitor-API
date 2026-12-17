@@ -1,0 +1,19 @@
+jwt:
+  secret: "chave-ficticia-exclusiva-para-testes-pc-monitor-api-2026"
+  expiration: 3600000
+
+app:
+  security:
+    admin:
+      username: admin-test
+      password: admin-test-password
+
+    user:
+      username: user-test
+      password: user-test-password
+
+logging:
+  level:
+    root: WARN
+    com.pcmonitor: INFO
+    org.springframework.security: WARN
