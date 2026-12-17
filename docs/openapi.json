@@ -134,6 +134,29 @@
         "security": []
       }
     },
+    "/agent/temperatura": {
+      "post": {
+        "tags": [
+          "Comunicação Agent"
+        ],
+        "operationId": "receberTemperatura",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemperaturaAgentDTO"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/agent/sistema-operacional": {
       "post": {
         "tags": [
@@ -424,6 +447,36 @@
         }
       }
     },
+    "/pc/computadores/{identificador}/temperatura": {
+      "get": {
+        "tags": [
+          "Computadores"
+        ],
+        "operationId": "buscarTemperatura",
+        "parameters": [
+          {
+            "name": "identificador",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemperaturaAgentDTO"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/pc/computadores/{identificador}/rede": {
       "get": {
         "tags": [
@@ -662,6 +715,92 @@
           },
           "token": {
             "type": "string"
+          }
+        }
+      },
+      "TemperaturaAgentDTO": {
+        "type": "object",
+        "properties": {
+          "identificador": {
+            "type": "string"
+          },
+          "temperaturaMaxima": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaMinima": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaMedia": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaCpuPackage": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaGpu": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaGpuHotspot": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaPlacaMae": {
+            "type": "number",
+            "format": "double"
+          },
+          "temperaturaArmazenamento": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemperaturaArmazenamentoDTO"
+            }
+          },
+          "temperaturaNucleos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TemperaturaNucleoDTO"
+            }
+          },
+          "unidade": {
+            "type": "string"
+          },
+          "disponivel": {
+            "type": "boolean"
+          },
+          "fonte": {
+            "type": "string"
+          },
+          "dataHoraColeta": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TemperaturaArmazenamentoDTO": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "temperatura": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "TemperaturaNucleoDTO": {
+        "type": "object",
+        "properties": {
+          "nucleo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "temperatura": {
+            "type": "number",
+            "format": "double"
           }
         }
       },
