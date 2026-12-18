@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class MonitoramentoTemperaturaServiceTest {
 
@@ -66,6 +66,25 @@ public class MonitoramentoTemperaturaServiceTest {
     void deveRetornarNullQuandoUsuarioNaoExiste() {
         String usuario = "user-test";
         String identificador = "computador-01";
+
+        TemperaturaAgentDTO dto = new TemperaturaAgentDTO(
+                identificador,
+                50.0,
+                35.0,
+                42.0,
+                48.0,
+                40.0,
+                45.0,
+                null,
+                List.of(),
+                List.of(),
+                "°C",
+                true,
+                "Libre Hardware Monitor",
+                Instant.now()
+        );
+
+        service.salvarTemperatura(usuario, dto);
 
         TemperaturaAgentDTO resultado = service.buscarTemperatura("usuario-inexistente", identificador);
 
@@ -223,6 +242,74 @@ public class MonitoramentoTemperaturaServiceTest {
 
        assertEquals(dtoComputador1, resultado1);
        assertEquals(dtoComputador2, resultado2);
+
+    }
+
+    @Test
+    void deveSalvarTemperaturaIndisponivel() {
+
+        String usuario = "user-test";
+        String identificador = "computador-01";
+
+        TemperaturaAgentDTO dtoIndisponivel = new TemperaturaAgentDTO(
+                identificador,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                List.of(),
+                List.of(),
+                "°C",
+                false,
+                "Libre Hardware Monitor",
+                Instant.now()
+
+        );
+
+        service.salvarTemperatura(usuario, dtoIndisponivel);
+
+        TemperaturaAgentDTO resultado = service.buscarTemperatura(usuario, identificador);
+
+        assertEquals(dtoIndisponivel, resultado);
+
+        assertFalse(resultado.disponivel());
+
+        assertNull(resultado.temperaturaMaxima());
+
+    }
+
+    @Test
+    void deveRetornarNullQuandoComputadorNaoPertenceAoUsuario() {
+
+        String usuario = "user-test";
+        String identificador = "computador-01";
+        String identificadorInexistente = "computador-02";
+
+        TemperaturaAgentDTO dtoComputador = new TemperaturaAgentDTO(
+                identificador,
+                50.0,
+                35.0,
+                42.0,
+                48.0,
+                40.0,
+                45.0,
+                null,
+                List.of(),
+                List.of(),
+                "°C",
+                true,
+                "Libre Hardware Monitor",
+                Instant.now()
+        );
+
+        service.salvarTemperatura(usuario, dtoComputador);
+
+        TemperaturaAgentDTO resultado = service.buscarTemperatura(usuario, identificadorInexistente);
+
+        assertNull(resultado);
 
     }
 
