@@ -6,7 +6,6 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.net.URI;
-import java.net.URL;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -16,7 +15,11 @@ public class TemperaturaService {
 
     private final ObjectMapper mapper = new ObjectMapper();
 
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client;
+
+    public TemperaturaService(HttpClient client) {
+        this.client = client;
+    }
 
     private JsonNode consultarSensores() throws IOException, InterruptedException {
 
