@@ -66,5 +66,6 @@ public class ArmazenamentoService {
         }
 
         return armazenamento;
+
     }
 }

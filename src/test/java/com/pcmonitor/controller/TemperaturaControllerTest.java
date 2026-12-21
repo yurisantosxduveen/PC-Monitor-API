@@ -7,10 +7,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class TemperaturaControllerTest {
@@ -39,5 +39,22 @@ public class TemperaturaControllerTest {
 
     }
 
+    @Test
+    void deveLancarExcecaoQuandoFalharConsultaDosSensores() {
+
+        when(service.buscarTemperaturaMaxima())
+                .thenThrow(new IllegalStateException("Erro ao consultar sensores"));
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> controller.consultarTemperatura()
+        );
+
+        assertEquals("Erro ao consultar sensores", exception.getMessage());
+
+        verify(service).buscarTemperaturaMaxima();
+        verify(service, never()).buscarTemperaturaMedia();
+
+    }
 
 }

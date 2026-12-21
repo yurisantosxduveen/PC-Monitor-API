@@ -1,0 +1,186 @@
+[1mdiff --git a/src/test/java/com/pcmonitor/Service/MonitoramentoTemperaturaServiceTest.java b/src/test/java/com/pcmonitor/Service/MonitoramentoTemperaturaServiceTest.java[m
+[1mindex dbbe5c1..579877f 100644[m
+[1m--- a/src/test/java/com/pcmonitor/Service/MonitoramentoTemperaturaServiceTest.java[m
+[1m+++ b/src/test/java/com/pcmonitor/Service/MonitoramentoTemperaturaServiceTest.java[m
+[36m@@ -1,11 +1,10 @@[m
+ package com.pcmonitor.Service;[m
+ [m
+ import com.pcmonitor.dto.TemperaturaAgentDTO;[m
+[31m-import com.pcmonitor.dto.TemperaturaArmazenamentoDTO;[m
+[31m-import com.pcmonitor.dto.TemperaturaNucleoDTO;[m
+ import com.pcmonitor.service.MonitoramentoTemperaturaService;[m
+ import org.junit.jupiter.api.BeforeEach;[m
+ import org.junit.jupiter.api.Test;[m
+[32m+[m[32mimport org.springframework.scheduling.support.SimpleTriggerContext;[m
+ [m
+ import java.time.Instant;[m
+ import java.util.List;[m
+[36m@@ -54,7 +53,7 @@[m [mpublic class MonitoramentoTemperaturaServiceTest {[m
+     }[m
+ [m
+     @Test[m
+[31m-    void deveRetornarNullQuandoComputadoreNaoExiste() {[m
+[32m+[m[32m    void deveRetornarNullQuandoComputadorNaoExiste() {[m
+         String usuario = "user-test";[m
+         String identificador = "computador-inexistente";[m
+ [m
+[36m@@ -74,6 +73,159 @@[m [mpublic class MonitoramentoTemperaturaServiceTest {[m
+         assertNull(resultado);[m
+     }[m
+ [m
+[32m+[m[32m    @Test[m
+[32m+[m[32m    void deveAtualizarTemperatureExistente() {[m
+[32m+[m[32m        String usuario = "user-test";[m
+[32m+[m[32m        String identificador = "computador-01";[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO dtoAntigo = new TemperaturaAgentDTO([m
+[32m+[m[32m                identificador,[m
+[32m+[m[32m                50.0,[m
+[32m+[m[32m                35.0,[m
+[32m+[m[32m                42.0,[m
+[32m+[m[32m                48.0,[m
+[32m+[m[32m                40.0,[m
+[32m+[m[32m                45.0,[m
+[32m+[m[32m                null,[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                "°C",[m
+[32m+[m[32m                true,[m
+[32m+[m[32m                "Libre Hardware Monitor",[m
+[32m+[m[32m                Instant.now()[m
+[32m+[m[32m        );[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO dtoNovo = new TemperaturaAgentDTO([m
+[32m+[m[32m                identificador,[m
+[32m+[m[32m                60.0,[m
+[32m+[m[32m                45.0,[m
+[32m+[m[32m                52.0,[m
+[32m+[m[32m                58.0,[m
+[32m+[m[32m                50.0,[m
+[32m+[m[32m                55.0,[m
+[32m+[m[32m                null,[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                "°C",[m
+[32m+[m[32m                true,[m
+[32m+[m[32m                "Libre Hardware Monitor",[m
+[32m+[m[32m                Instant.now()[m
+[32m+[m
+[32m+[m[32m        );[m
+[32m+[m
+[32m+[m[32m        service.salvarTemperatura(usuario, dtoAntigo);[m
+[32m+[m
+[32m+[m[32m        service.salvarTemperatura(usuario, dtoNovo);[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO resultado = service.buscarTemperatura(usuario, identificador);[m
+[32m+[m
+[32m+[m[32m        assertEquals(dtoNovo, resultado);[m
+[32m+[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    @Test[m
+[32m+[m[32m    void deveIsolarTemperaturasEntreUsuarios() {[m
+[32m+[m[32m        String usuario1 = "user-test-01";[m
+[32m+[m[32m        String usuario2 = "user-test-02";[m
+[32m+[m[32m        String identificador = "computador-01";[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO dtoUsuario1 = new TemperaturaAgentDTO([m
+[32m+[m[32m                identificador,[m
+[32m+[m[32m                50.0,[m
+[32m+[m[32m                35.0,[m
+[32m+[m[32m                42.0,[m
+[32m+[m[32m                48.0,[m
+[32m+[m[32m                40.0,[m
+[32m+[m[32m                45.0,[m
+[32m+[m[32m                null,[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                "°C",[m
+[32m+[m[32m                true,[m
+[32m+[m[32m                "Libre Hardware Monitor",[m
+[32m+[m[32m                Instant.now()[m
+[32m+[m[32m        );[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO dtoUsuario02 = new TemperaturaAgentDTO([m
+[32m+[m[32m                identificador,[m
+[32m+[m[32m                60.0,[m
+[32m+[m[32m                45.0,[m
+[32m+[m[32m                52.0,[m
+[32m+[m[32m                58.0,[m
+[32m+[m[32m                50.0,[m
+[32m+[m[32m                55.0,[m
+[32m+[m[32m                null,[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                "°C",[m
+[32m+[m[32m                true,[m
+[32m+[m[32m                "Libre Hardware Monitor",[m
+[32m+[m[32m                Instant.now()[m
+[32m+[m[32m        );[m
+[32m+[m
+[32m+[m[32m        service.salvarTemperatura(usuario1, dtoUsuario1);[m
+[32m+[m
+[32m+[m[32m        service.salvarTemperatura(usuario2, dtoUsuario02);[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO resultado1 = service.buscarTemperatura(usuario1, identificador);[m
+[32m+[m[32m        TemperaturaAgentDTO resultado2 = service.buscarTemperatura(usuario2, identificador);[m
+[32m+[m
+[32m+[m[32m        assertEquals(dtoUsuario1, resultado1);[m
+[32m+[m[32m        assertEquals(dtoUsuario02, resultado2);[m
+[32m+[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    @Test[m
+[32m+[m[32m    void deveIsolarTemperaturasEntreComputadores() {[m
+[32m+[m[32m        String usuario = "user-test";[m
+[32m+[m[32m        String identificador1 = "computador-01";[m
+[32m+[m[32m        String identificador2 = "computador-02";[m
+[32m+[m
+[32m+[m[32m        TemperaturaAgentDTO dtoComputador1 = new TemperaturaAgentDTO([m
+[32m+[m[32m                identificador1,[m
+[32m+[m[32m                50.0,[m
+[32m+[m[32m                35.0,[m
+[32m+[m[32m                42.0,[m
+[32m+[m[32m                48.0,[m
+[32m+[m[32m                40.0,[m
+[32m+[m[32m                45.0,[m
+[32m+[m[32m                null,[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                List.of(),[m
+[32m+[m[32m                "°C",[m
+[32m+[m[32m                true,[m
+[32m+[m[32m                "Libre Hardware Monitor",[m
+[32m+[m[32m                Instant.now()[m
+[32m+[m[32m        );[m
+[32m+[m
+[32m+[m[32m       TemperaturaAgentDTO dtoComputador2 = new TemperaturaAgentDTO([m
+[32m+[m[32m               identificador2,[m
+[32m+[m[32m               60.0,[m
+[32m+[m[32m               45.0,[m
+[32m+[m[32m               52.0,[m
+[32m+[m[32m               58.0,[m
+[32m+[m[32m               50.0,[m
+[32m+[m[32m               55.0,[m
+[32m+[m[32m               null,[m
+[32m+[m[32m               List.of(),[m
+[32m+[m[32m               List.of(),[m
+[32m+[m[32m               "°C",[m
+[32m+[m[32m               true,[m
+[32m+[m[32m               "Libre Hardware Monitor",[m
+[32m+[m[32m               Instant.now()[m
+[32m+[m
+[32m+[m[32m       );[m
+[32m+[m
+[32m+[m[32m       service.salvarTemperatura(usuario, dtoComputador1);[m
+[32m+[m[32m       service.salvarTemperatura(usuario, dtoComputador2);[m
+[32m+[m
+[32m+[m[32m       TemperaturaAgentDTO resultado1 = service.buscarTemperatura(usuario, identificador1);[m
+[32m+[m[32m       TemperaturaAgentDTO resultado2 = service.buscarTemperatura(usuario, identificador2);[m
+[32m+[m
+[32m+[m[32m       assertEquals(dtoComputador1, resultado1);[m
+[32m+[m[32m       assertEquals(dtoComputador2, resultado2);[m
+[32m+[m
+[32m+[m[32m    }[m
+ [m
+ }[m
+ [m
