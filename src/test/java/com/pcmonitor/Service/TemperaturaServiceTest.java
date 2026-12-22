@@ -135,6 +135,37 @@ public class TemperaturaServiceTest {
         );
 
         verifyNoInteractions(response);
+
     }
+
+    @Test
+    void deveLancarExcecaoQuandoConsultaForInterrompida() throws Exception {
+
+        when(client.send(
+                any(HttpRequest.class),
+                any(HttpResponse.BodyHandler.class)
+        )).thenThrow(new InterruptedException("Consulta interrompida"));
+
+        try {
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> service.buscarTemperaturaMaxima()
+        );
+
+        assertEquals("Consulta interrompida.", exception.getMessage());
+
+
+        assertInstanceOf(InterruptedException.class, exception.getCause());
+
+        assertTrue(Thread.currentThread().isInterrupted());
+
+        } finally {
+
+            Thread.interrupted();
+
+        }
+
+    }
+
 
  }
