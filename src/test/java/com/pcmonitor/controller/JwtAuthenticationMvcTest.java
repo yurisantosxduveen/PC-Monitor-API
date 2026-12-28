@@ -12,13 +12,17 @@ import org.springframework.context.annotation.Import;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.*;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import static org.mockito.Mockito.when;
+
+import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Instant;
 import java.util.List;
 
 @Import({
@@ -48,6 +52,9 @@ public class JwtAuthenticationMvcTest {
     @MockitoBean
     private TemperaturaService service;
 
+    @Autowired
+    private JwtEncoder jwtEncoder;
+
     @Test
     void deveRetornarStatus200QuandoJwtForValido() throws Exception {
 
@@ -68,4 +75,76 @@ public class JwtAuthenticationMvcTest {
                 .andExpect(status().isOk());
 
     }
+
+    @Test
+    void deveRetornarStatus401QuandoJwtForInvalido() throws Exception {
+
+        String tokenInvalido = "token-invalido";
+
+        mockMvc.perform(get("/pc/temperatura")
+                .header("Authorization", "Bearer " + tokenInvalido))
+                .andExpect(status().isUnauthorized());
+
+        verifyNoInteractions(service);
+
+
+    }
+
+    @Test
+    void deveRetornarStatus401QuandoJwtForExpirado() throws Exception {
+
+        Instant agora = Instant.now();
+
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+                .issuer("pc-monitor-api")
+                .subject("usuario-test")
+                .claim("roles", List.of("ROLE_USER"))
+                .issuedAt(agora.minusSeconds(7200))
+                .expiresAt(agora.minusSeconds(3600))
+                .build();
+
+        JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
+
+        String token = jwtEncoder.encode(
+                JwtEncoderParameters.from(header, claims)
+        ).getTokenValue();
+
+        mockMvc.perform(get("/pc/temperatura")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isUnauthorized());
+
+        verifyNoInteractions(service);
+
+    }
+
+    @Test
+    void deveRetornarStatus401QuandoAssinaturaInvalida() throws Exception {
+
+        Authentication authentication =
+                new UsernamePasswordAuthenticationToken(
+                        "usuario-test",
+                        null,
+                        List.of(new SimpleGrantedAuthority("ROLE_USER"))
+                );
+
+        String tokenValido = jwtService.gerarToken(authentication);
+
+        String[] partes = tokenValido.split("\\.");
+
+        String assinatura = partes[2];
+
+        String novoInicio = assinatura.startsWith("A") ? "B" : "A";
+
+        partes[2] = novoInicio + assinatura.substring(1);
+
+        String tokenInvalido = String.join(".", partes);
+
+        mockMvc.perform(get("/pc/temperatura")
+                .header("Authorization", "Bearer " + tokenInvalido))
+                .andExpect(status().isUnauthorized());
+
+        verifyNoInteractions(service);
+    }
+
+
 }
