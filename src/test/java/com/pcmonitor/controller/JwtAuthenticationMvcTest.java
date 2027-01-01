@@ -4,6 +4,7 @@ import com.pcmonitor.config.SecurityConfig;
 import com.pcmonitor.security.CustomAccessDeniedHandler;
 import com.pcmonitor.security.CustomAuthenticationEntryPoint;
 import com.pcmonitor.security.JwtService;
+import com.pcmonitor.service.DesligamentoService;
 import com.pcmonitor.service.TemperaturaService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.Instant;
@@ -40,7 +42,10 @@ import java.util.List;
         "jwt.expiration=3600000"
 })
 
-@WebMvcTest(TemperaturaController.class)
+@WebMvcTest({
+            TemperaturaController.class,
+            DesligamentoController.class
+})
 public class JwtAuthenticationMvcTest {
 
     @Autowired
@@ -54,6 +59,9 @@ public class JwtAuthenticationMvcTest {
 
     @Autowired
     private JwtEncoder jwtEncoder;
+
+    @MockitoBean
+    private DesligamentoService desligamentoService;
 
     @Test
     void deveRetornarStatus200QuandoJwtForValido() throws Exception {
@@ -144,6 +152,49 @@ public class JwtAuthenticationMvcTest {
                 .andExpect(status().isUnauthorized());
 
         verifyNoInteractions(service);
+    }
+
+    @Test
+    void deveRetornar403QuandoJwtNaoTiverPermissaoAdmin() throws Exception {
+
+        Authentication authentication =
+                new UsernamePasswordAuthenticationToken(
+                        "usuario-test",
+                        null,
+                        List.of(new SimpleGrantedAuthority("ROLE_USER"))
+                );
+
+        String token = jwtService.gerarToken(authentication);
+
+        mockMvc.perform(post("/pc/desligar")
+                .param("confirmar" , "true")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isForbidden());
+
+
+        verifyNoInteractions(desligamentoService);
+    }
+
+    @Test
+    void deveRetornar200QuandoJwtTiverPermissaoAdmin() throws Exception {
+
+        Authentication authentication =
+                new UsernamePasswordAuthenticationToken(
+                "usuario-test",
+                null,
+                List.of(new SimpleGrantedAuthority("ROLE_ADMIN"))
+        );
+
+        String token = jwtService.gerarToken(authentication);
+
+        mockMvc.perform(post("/pc/desligar")
+                .param("confirmar" , "true")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
+
+
+        verify(desligamentoService).desligarComputador();
+
     }
 
 
