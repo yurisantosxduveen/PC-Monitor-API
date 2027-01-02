@@ -26,7 +26,7 @@ public class AlertasService {
             ));
         }
 
-        if (ram.percentualUso() < 85) {
+        if (ram.percentualUso() > 85) {
 
             alertas.add(new AlertaDTO(
                     "RAM",
