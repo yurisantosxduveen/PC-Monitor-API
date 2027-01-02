@@ -121,4 +121,51 @@ public class AlertasServiceTest {
 
     }
 
+    @Test
+    void deveLimparAlertasQuandoConsumoVoltarAoNormal() {
+
+        CpuDTO cpuAlta = new CpuDTO(
+                "pc-01", "Intel Core i5", "Intel", 4, 8, 90.0
+        );
+
+        RamDTO ramAlta = new RamDTO(
+                "pc-01", 16.0, 0.8, 15.2, 95.0, "GB"
+        );
+
+        service.verificarAlertas(cpuAlta, ramAlta);
+
+        var alertas = service.buscarAlertas();
+
+        assertEquals(2, alertas.size());
+
+        CpuDTO cpuNormal = new CpuDTO(
+                "pc-01", "Intel Core i5", "Intel", 4, 8, 50.0
+        );
+
+        RamDTO ramNormal = new RamDTO(
+                "pc-01", 16.0, 6.4, 9.6, 60.0, "GB"
+        );
+
+        service.verificarAlertas(cpuNormal, ramNormal);
+
+        assertTrue(service.buscarAlertas().isEmpty());
+
+    }
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
